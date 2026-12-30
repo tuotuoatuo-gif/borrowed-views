@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Borrowed Views · One Window, Eight Worlds | 借景 3.1.2</title>
+<meta name="description" content="Step through a garden window into eight Chinese landscapes. Gather fireflies, pour tea and collect a seal in each world.">
+<meta name="theme-color" content="#182f2c">
+<link rel="stylesheet" href="garden.css">
+</head>
+<body data-mode="window">
+<canvas id="scene" aria-label="三维江南园林 · Interactive Chinese garden"></canvas>
+<div class="veil"></div><div id="fade"></div>
+<main id="hud">
+ <header><span class="seal">借<br>景</span><div><h1 id="chapter">一窗八境</h1><small id="sub">BORROWED VIEWS 3.1.2</small></div></header>
+ <nav>
+ <button id="replay" aria-label="Replay opening" title="Replay opening"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M10 8l6 4-6 4Z"/></svg></button>
+ <button id="folio" aria-haspopup="dialog" title="游园印谱 · Q"><svg viewBox="0 0 24 24"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 1.5-2-1.5H3zM12 6v14M6 8v7m2-7v5m8-5v7m2-7v5"/></svg><span>印谱</span><b id="sealCount">0/8</b></button>
+ <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg><span>听景</span></button>
+ <button id="tour" title="当前画境 · 30 秒导览 · Tour"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg><span>导览</span></button>
+ <button id="layers" title="空间结构拆解 · Layers [X]"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>拆景</span></button>
+ <button id="tune" aria-label="视角设置" aria-expanded="false" aria-controls="controls" title="视角设置 · Camera"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span>视角</span></button>
+ <button id="return" title="退回窗前 · Return [R]"><svg viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6M4 12h14a3 3 0 0 0 3-3V4"/></svg>回窗</button>
+ <button class="langSwitch" id="language" lang="zh-CN">中文</button>
+ </nav>
+ <section id="controls" hidden aria-label="漫步视角设置">
+  <div class="inputChoice"><span>鼠标操作</span><div role="group" aria-label="鼠标操作"><button id="follow">随动</button><button id="dragging">拖动</button></div></div>
+  <div><label for="gain">转向灵敏度</label><strong id="percent">100%</strong></div>
+  <input aria-label="转向灵敏度" type="range" min="50" max="150" value="100" step="5" id="gain">
+  <div><div role="group" aria-label="镜头响应"><button id="smooth" aria-pressed="true" title="轻微平滑移动">平滑</button><button id="direct" aria-pressed="false" title="原样跟随移动">直接</button></div><button id="defaults">恢复默认</button></div>
+ </section>
+ <section id="lore"><small id="indexNo">01 / 08</small><div id="title">江上</div><em id="gloss">On the River</em></section>
+ <section id="lower"><div id="dots"></div><button class="cta" id="enter">穿窗入画 <i>Enter</i> <svg viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></svg></button><div class="tip">左右拖动换景 <b>·</b> Drag to reframe</div></section>
+ <section id="explore">
+  <div id="joystick"><div></div></div>
+  <div id="encounter">
+   <button type="button" id="engage" aria-describedby="intent"><span id="emblem"></span><span id="detail"><span id="doName"></span><span id="intent"></span></span><kbd>E</kbd><span id="inkBar"></span></button>
+  </div>
+  <div id="souvenir" role="status" aria-live="polite"></div>
+  <div id="aimDot"></div>
+  <div id="resumeRow"><button id="resume" type="button"><svg viewBox="0 0 24 24"><path d="M3 5h6m-6 0v5m18-5h-6m6 0v5M3 19h6m-6 0v-5m18 5h-6m6 0v-5"/><circle cx="12" cy="12" r="2.5"/></svg>继续环顾</button><span>或点击画面　·　R 回窗</span></div>
+  <div class="hints"><span class="touchTip">左侧摇杆漫步　拖动环顾　轻点水面</span><span id="keys">W A S D 漫步　拖动环顾　轻点水面</span></div>
+  <div id="mapBox"><svg id="map" viewBox="0 0 240 183">
+  <g id="mapPlan"><rect x="12" y="3" width="216" height="177" rx="7" fill="#d6c190" fill-opacity=".55"/>
+  <path d="M33 60h80v52h94v68H33z" fill="none" stroke="none"/>
+  <path d="M33 20h80v52h94v68H33z" fill="#325a52"/>
+  <path d="M32 50H114M32 65H114" stroke="#f3e0b4" stroke-width="4"/>
+  <path d="M148 23h23l13 14v21l-13 13h-23l-13-13V37z" stroke="#f4e3b9" stroke-width="2" fill="#7d4126"/>
+  <path d="M95 178h50" stroke="#fff1c6" stroke-width="6"/>
+  </g><g id="point" fill="#fff3c5" stroke="#612d16"><path d="M0 -22L12 5 0 0-12 5Z" fill="#ff6934" stroke-width="2"/><circle r="5"/></g>
+  </svg><div><button data-place="0">池畔</button><button data-place="1">桥上</button><button data-place="2">亭中</button><button data-place="3">赏荷</button><button data-place="4">水巷</button></div></div>
+ </section>
+ <aside><div class="caption">空间结构 <small>LAYERS</small></div><div id="list"></div>
+ <label for="split">分离程度 <output>100%</output></label><input type="range" id="split" min="0" max="100" value="100">
+ <div class="help">点选图层　拖动旋转　滚轮缩放</div>
+ <div class="action"><button class="langSwitch" id="langStudy">中文</button><button id="reset">复位</button><button id="flip" title="翻看游园底图 · Plan [B]" aria-pressed="false">底图</button><button id="back">返回 ↵</button></div></aside>
+ <div id="studyNote">远山按比例缩小展示</div>
+ <button id="stop">结束导览</button>
+</main>
+<section id="opening" aria-label="Opening" hidden>
+ <div class="introName"><span class="seal" lang="zh-CN">借<br>景</span><div><strong id="introTitle">Borrowed Views</strong><small id="introTag">One window, eight worlds</small></div></div>
+ <div id="introTools"><button id="introSound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg><span>Sound</span></button><button class="langSwitch" id="introLang" lang="zh-CN">中文</button></div>
+ <div id="introLine"><i></i><span id="openingScene">月下疏林</span><i></i></div>
+ <div id="introFoot"><button id="chooseViews"><svg viewBox="0 0 24 24"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></svg><span>All eight views</span></button>
+ <button id="skipIntro"><span>Skip intro</span><svg viewBox="0 0 24 24"><path d="m6 5 8 7-8 7M18 5v14"/></svg></button></div>
+ <div id="runway"></div>
+</section>
+<dialog id="album" aria-labelledby="booktitle">
+ <div class="bookHead"><div><small>BORROWED VIEWS　 /　 3.1.2</small><h2 id="booktitle">游园印谱</h2></div>
+ <button class="langSwitch" id="langAlbum">中文</button><button type="button" id="closeBook" aria-label="合上印谱" title="合上印谱 · Esc"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+ <p id="bookAdvice">选一景，回窗入画。按 E、对应字母键或轻触画中按钮，留下游园印记。</p>
+ <div id="pages"></div>
+ <div class="colophon"><div><span id="howmany"></span><small id="memory"></small></div><button type="button" id="keep">保存印谱</button></div>
+</dialog>
+<div id="loading" role="status"><div id="imprint">
+  <svg viewBox="0 0 232 148" aria-hidden="true">
+    <defs><clipPath id="rim"><path d="M69 31 C83 2 148 2 163 31 C237 27 242 122 163 117 C148 147 83 147 69 117 C-6 122 -8 27 69 31Z"/></clipPath></defs>
+    <g clip-path="url(#rim)">
+      <circle cx="140" cy="49" r="12" fill="#be4229"/>
+      <path fill="#a6b0a0" d="M0 64L35 49 48 66 74 38 116 81 137 66 156 75 190 46 221 77 246 44V97H0Z"/>
+      <path fill="#587468" d="M0 94L28 61 45 80 53 75 56 76 83 51 91 56 119 82 136 86 164 70 194 83 212 72 238 51V105H0Z"/>
+      <path fill="#243f38" d="M0 127V84L22 66 37 72 44 69 63 89 121 94 190 91 200 86 232 74V106L184 105 140 116 98 121 75 136 57 134Z"/>
+      <path stroke="#f1ebd9" stroke-width="1.4" fill="none" d="M75 97L178 97M113 101L146 101M122 104H166M69 102H97M48 100H63M104 109H135"/>
+    </g>
+    <path fill="none" stroke="#314d41" stroke-width="4" d="M69 31 C83 2 148 2 163 31 C237 27 242 122 163 117 C148 147 83 147 69 117 C-6 122 -8 27 69 31Z"/>
+  </svg>
+  <span lang="zh-CN">借景</span><small>BORROWED VIEWS</small>
+  <div class="progress"><div id="inkLine"></div></div>
+  <p id="preface">A garden borrows the mountains beyond its walls.</p>
+ </div></div>
+<script>
+(()=>{let code=new URLSearchParams(location.search).get('lang');
+ if(!code)try{code=localStorage.getItem('BorrowedViews.312.language')}catch{}
+ if(/^zh\b/i.test(code||'')){document.documentElement.lang='zh-CN';document.getElementById('preface').textContent='一窗借得远山来。'}
+})();
+</script>
+<script src="media.js"></script>
+<script src="three.min.js"></script>
+<script src="landscapes.js"></script>
+<script src="window.js"></script>
+<script src="game.js"></script>
+</body></html>

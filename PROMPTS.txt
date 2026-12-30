@@ -1,0 +1,25 @@
+Borrowed Views: One Window, Eight Worlds | 借景 · 一窗八境
+3.1.2 · Creative brief for the competition version
+
+Original creative instructions, selected excerpts
+
+“形式：浏览器运行的单文件 3D 场景，不做完整游戏。”
+“核心交互：用户移动两步或转动视角，漏窗中的景色随视差切换。”
+“重点把穿窗入画、自由漫步、水面倒影和空间结构拆解做好。”
+“每一幅画它进入的是不同的世界”
+“根据它的主题去进行添加，每个都要不同”
+“重点把英文引导和开场前10秒做好”
+
+English adaptation of the creative brief
+
+Build a single HTML file that runs offline in a browser. Start with one begonia-shaped lattice window in a Jiangnan garden. Let visitors shift their viewpoint to reveal eight compositions across four painted panels. Each composition opens into a different walkable 3D landscape.
+
+In the opening ten seconds, carry the camera through the ink painting into a moonlit grove. Let fireflies trace the outline of the window we just crossed. Give visitors a chance to make that shape themselves by holding E and turning. Keep the introduction skippable. Wait for the visitor to choose sound or mouse look.
+
+Design one gesture for each place. Feed koi, ring a bell, stir osmanthus blossoms, pour tea, fly a kite, stamp an ink scroll, gather fireflies and float a lotus lantern. Show the next action in English, with keyboard prompts on desktop and touch instructions on mobile. Keep the original Chinese inscriptions. Let visitors switch languages without losing their place.
+
+Preserve the reflections, first-person exploration and an exploded view of the garden. Award a seal only when the visitor completes an action. Let visitors save their collection as a print.
+
+Implementation notes
+
+The scene uses Three.js and WebGL. The opening and the interactive garden use the same 3D geometry. Two trails of light follow the curves of the window, then disperse. The field recording is a blend of three CC0 recordings from Shanghai and Hangzhou by rasfrecci_w_donna and feeshy, Freesound IDs 347014, 402824 and 402826. The interactions add short Web Audio effects. The ink panels draw on open-access paintings by Ni Zan and Wen Zhengming from The Metropolitan Museum of Art.
